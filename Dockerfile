@@ -15,5 +15,5 @@ ENV PORT=8080
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "bundle exec puma -p ${PORT:-8080} -b 0.0.0.0 config.ru"]
+CMD ["sh", "-c", "bundle exec puma -b tcp://0.0.0.0:${PORT:-8080} config.ru"]
 
